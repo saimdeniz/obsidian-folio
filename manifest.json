@@ -1,0 +1,10 @@
+{
+	"id": "obsidian-folio",
+	"name": "Folio",
+	"version": "1.0.0",
+	"minAppVersion": "1.7.0",
+	"description": "Lossless local screenshots, video clips, and artwork galleries for Curio.",
+	"author": "Saim Deniz",
+	"authorUrl": "https://github.com/saimdeniz",
+	"isDesktopOnly": false
+}
