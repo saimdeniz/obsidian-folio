@@ -357,7 +357,7 @@ export function openFolioUploadModal(opts: FolioUploadModalOptions): void {
 
 			const remBtn = chip.createEl('button', {
 				cls: 'bc-btn bc-btn-ghost bc-btn-icon fl-file-chip-remove',
-				attr: { type: 'button', 'aria-label': t('upload.removeFile'), title: t('upload.removeFile') },
+				attr: { type: 'button', 'aria-label': t('upload.removeFile') },
 			});
 			ui.createIcon(remBtn, 'x', 13);
 			remBtn.addEventListener('click', () => {

@@ -1061,7 +1061,7 @@ export function openFolioLightboxModal(opts: FolioLightboxOptions): void {
 				const dangerRow = dangerZone.createDiv({ cls: 'fl-dr-btn-row' });
 				const removeBtn = dangerRow.createEl('button', {
 					cls: 'fl-dr-btn is-danger',
-					attr: { type: 'button', title: t('lightbox.deleteConfirmTitle') },
+					attr: { type: 'button', 'aria-label': t('lightbox.deleteConfirmTitle') },
 				});
 				ui.createIcon(removeBtn, 'x', 13);
 				removeBtn.createSpan({ text: t('lightbox.removeFromFolio') });
@@ -1072,7 +1072,7 @@ export function openFolioLightboxModal(opts: FolioLightboxOptions): void {
 
 				const trashBtn = dangerRow.createEl('button', {
 					cls: 'fl-dr-btn is-danger',
-					attr: { type: 'button', title: t('lightbox.deleteAlsoVaultFile') },
+					attr: { type: 'button', 'aria-label': t('lightbox.deleteAlsoVaultFile') },
 				});
 				ui.createIcon(trashBtn, 'trash-2', 13);
 				trashBtn.createSpan({ text: t('lightbox.deleteAlsoVaultFile') });

@@ -336,7 +336,6 @@ export function renderFolioSettingsPanel(params: {
 						cls: 'fl-local-folder-chip-rm',
 						attr: {
 							'aria-label': t('settings.localFoldersRemove'),
-							title: t('settings.localFoldersRemove'),
 						},
 					});
 					ui.createIcon(rmBtn, 'x', 11);

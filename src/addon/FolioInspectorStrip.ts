@@ -52,7 +52,6 @@ export function renderFolioInspectorHeaderActions(
 		type: 'button',
 		cls: 'bc-btn bc-mono fl-insp-head-btn',
 		attr: {
-			title: t('inspector.addMedia'),
 			'aria-label': t('inspector.addMedia'),
 		},
 	});
@@ -120,7 +119,6 @@ export function renderFolioInspectorStrip(
 				type: 'button',
 				cls: blurred ? 'fl-insp-thumb is-spoiler' : 'fl-insp-thumb',
 				attr: {
-					title: label,
 					'aria-label': label,
 				},
 			});
@@ -200,7 +198,6 @@ export function renderFolioInspectorStrip(
 			type: 'button',
 			cls: 'fl-insp-add-tile',
 			attr: {
-				title: t('inspector.addMedia'),
 				'aria-label': t('inspector.addMedia'),
 			},
 		});

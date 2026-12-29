@@ -876,7 +876,6 @@ export function renderFolioGalleryView(opts: FolioGalleryViewOptions): () => voi
 					type: 'button',
 					'data-fav': String(item.favorite),
 					'aria-label': item.favorite ? t('lightbox.unfavorite') : t('lightbox.favorite'),
-					title: item.favorite ? t('lightbox.unfavorite') : t('lightbox.favorite'),
 				},
 			});
 			ui.createIcon(favBtn, 'heart', 14);
@@ -1806,7 +1805,6 @@ export function renderFolioGalleryView(opts: FolioGalleryViewOptions): () => voi
 			attr: {
 				type: 'button',
 				'aria-label': t('local.copyPath'),
-				title: t('local.copyPath'),
 			},
 		});
 		ui.createIcon(copyBtn, 'copy', 13);
@@ -1822,7 +1820,6 @@ export function renderFolioGalleryView(opts: FolioGalleryViewOptions): () => voi
 			attr: {
 				type: 'button',
 				'aria-label': t('local.linkToRecord'),
-				title: t('local.linkToRecord'),
 			},
 		});
 		ui.createIcon(linkBtn, 'link', 13);
