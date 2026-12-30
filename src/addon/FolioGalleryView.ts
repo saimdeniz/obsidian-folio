@@ -417,13 +417,33 @@ export function renderFolioGalleryView(opts: FolioGalleryViewOptions): () => voi
 		recInput.focus();
 	};
 
-	const toggleFavorite = (item: FolioMediaItem): void => {
+	const toggleFavorite = (item: FolioMediaItem, clickedBtn?: HTMLButtonElement): void => {
 		if (item.embedded) return;
-		const updated = host.index.updateItem(item.id, { favorite: !item.favorite });
-		if (updated) {
-			void host.saveAll();
-			host.notifyCurio();
+		const nextFav = !item.favorite;
+		const updated = host.index.updateItem(item.id, { favorite: nextFav });
+		if (!updated) return;
+		item.favorite = nextFav;
+		void host.saveAll();
+
+		// When viewing a favorites-filtered list, re-render the body so unfavorited cards leave cleanly.
+		if (activeTab === 'favorites' || filterMode === 'favorites') {
 			renderBody();
+			return;
+		}
+
+		// Zero-flicker in-place DOM update across Screenshots, Videos, Artwork, Overview & Albums
+		const nextLabel = nextFav ? t('lightbox.unfavorite') : t('lightbox.favorite');
+		const allBtns = root.querySelectorAll<HTMLButtonElement>('button.fl-fav-btn');
+		for (let i = 0; i < allBtns.length; i++) {
+			const btn = allBtns[i];
+			if (btn.dataset.itemId !== item.id) continue;
+			btn.dataset.fav = String(nextFav);
+			btn.setAttribute('aria-label', nextLabel);
+		}
+		if (clickedBtn && clickedBtn.isConnected) {
+			clickedBtn.classList.remove('bc-cs-pop-anim');
+			void clickedBtn.offsetWidth;
+			clickedBtn.classList.add('bc-cs-pop-anim');
 		}
 	};
 
@@ -874,14 +894,15 @@ export function renderFolioGalleryView(opts: FolioGalleryViewOptions): () => voi
 				cls: 'fl-fav-btn',
 				attr: {
 					type: 'button',
+					'data-item-id': item.id,
 					'data-fav': String(item.favorite),
 					'aria-label': item.favorite ? t('lightbox.unfavorite') : t('lightbox.favorite'),
 				},
 			});
-			ui.createIcon(favBtn, 'heart', 14);
+			ui.createIcon(favBtn, 'heart', 13);
 			favBtn.addEventListener('click', (e) => {
 				e.stopPropagation();
-				toggleFavorite(item);
+				toggleFavorite(item, favBtn);
 			});
 		}
 
